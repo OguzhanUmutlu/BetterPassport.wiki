@@ -1,0 +1,3 @@
+Welcome to the BetterPassport wiki!
+
+Select some page to continue...
