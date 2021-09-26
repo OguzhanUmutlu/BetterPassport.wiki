@@ -5,14 +5,12 @@
 ```js
 const myBestDatabase = require("./myBestDatabase");
 const app = require("express")();
-const Passport = require("./Passport");
-const passport = new Passport({
+const Passport = require("better-passport");
+const passport = new Passport.Local({
     config: true,
     configFile: "./data.json"
 })
-    .setUserCallback(id => myBestDatabase.getUserById(id))
-    .setLoginCallback(req => console.log(`User #${req.user.id} logged in!`))
-    .setLogoutCallback(req => console.log(`User #${req.user.id} logged out!`));
+    .setUserCallback(id => myBestDatabase.getUserById(id));
 
 app.use(passport.callback);
 
@@ -41,8 +39,8 @@ app.listen(3000);
 ```js
 const express = require("express");
 const app = express();
-const Passport = require("../Passport").Discord;
-const passport = new Passport({
+const Passport = require("better-passport");
+const passport = new Passport.Discord({
     config: true,
     configFile: "./discord.json",
     clientId: "123456789012345678",
